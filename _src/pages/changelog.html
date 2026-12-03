@@ -1,0 +1,37 @@
+<!-- title: What's new | Quadsmith 3D | description: Release notes for every version of Quadsmith 3D. -->
+<div class="doc-hero">
+  <div class="wrap">
+    <h1>What's new</h1>
+    <p>Release notes for every version. Download the latest from the <a href="{{download_url}}">download page</a>.</p>
+  </div>
+</div>
+<div class="wrap doc narrow">
+  <article class="prose">
+    <h2 id="v1-0-0">Version {{version}} <span class="updated">&middot; {{release_date}}</span></h2>
+    <p>The first public release.</p>
+    <h3>Mesh</h3>
+    <ul>
+      <li>Automatic quad retopology with shape checks from 24 directions and automatic fallback between methods.</li>
+      <li>Cleaner edge flow on scans and sculpts: clean single-skin surfaces are remeshed directly (about 80% fewer poles than the voxel-shell route).</li>
+      <li>Mirrored topology for symmetric models, a hard-surface mode, paint density, fewer faces on flat areas, lowpoly projection and camera-based face culling.</li>
+      <li>Levels of detail and convex collision meshes (single hull or up to 64 parts).</li>
+    </ul>
+    <h3>Textures</h3>
+    <ul>
+      <li>Bakes base colour, normal, roughness, metallic, emissive, ambient occlusion and height, with supersampling.</li>
+      <li>De-lighting removes lighting painted into AI textures and scans.</li>
+      <li>Quad-aware UV unwrapping and non-overlapping lightmap UVs (UV channel 2).</li>
+    </ul>
+    <h3>Input and export</h3>
+    <ul>
+      <li>Reads FBX, GLB, glTF, OBJ, PLY and STL, Artec textured scans and 3D Gaussian splats.</li>
+      <li>Writes GLB, glTF, binary FBX, OBJ and STL, with export packs for Unity, Unreal, Godot, Roblox, Blender, Maya, 3ds Max, Substance 3D Painter, RizomUV and more.</li>
+      <li>3D print preparation: watertight solid, splitting into pinned parts, fit test.</li>
+    </ul>
+    <h3>Workflow</h3>
+    <ul>
+      <li>Dockable workspace with five themes, a hierarchy with versions and cameras, UV layout view and keyboard shortcuts.</li>
+      <li>Plugins for Blender, Maya, Unity and Unreal, ComfyUI nodes, a Gradio "send" button for AI generators, TRELLIS hand-off, a background API, an MCP server for AI assistants and a command-line tool.</li>
+    </ul>
+  </article>
+</div>

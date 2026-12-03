@@ -1,0 +1,153 @@
+{
+ "_comment": "Showcase models per industry. Source paths are on the author's PC; run brand/run_showcase.py to optimize them and export web 3D.",
+ "categories": [
+  {
+   "id": "games",
+   "models": [
+    {
+     "id": "viking",
+     "title": "Viking warrior",
+     "kind": "Character, AI-generated (TRELLIS)",
+     "src": "inbox/trellis_20261124-150545_97a1a7/trellis_20261124-150545_97a1a7.glb",
+     "faces": 15000
+    },
+    {
+     "id": "mech",
+     "title": "Battle mech",
+     "kind": "Hard-surface robot, AI-generated (TRELLIS)",
+     "src": "inbox/trellis_20261114-181410_2c937a/trellis_20261114-181410_2c937a.glb",
+     "faces": 20000,
+     "args": [
+      "--prefer-flow"
+     ]
+    },
+    {
+     "id": "tank",
+     "title": "Twin-cannon tank",
+     "kind": "Vehicle, AI-generated",
+     "src": "~/Downloads/sample_2026-02-11T014853.853.glb",
+     "faces": 15000
+    }
+   ]
+  },
+  {
+   "id": "industry",
+   "models": [
+    {
+     "id": "engine",
+     "title": "V6 engine block",
+     "kind": "Industrial 3D scan (Artec)",
+     "src": "~/Downloads/car_engine_ply_1/Car engine.ply",
+     "faces": 25000,
+     "args": [
+      "--prefer-flow"
+     ]
+    },
+    {
+     "id": "warehouse",
+     "title": "Warehouse",
+     "kind": "Building, AI-generated",
+     "src": "~/Downloads/sample_2026-11-24T100324.364.glb",
+     "faces": 8000
+    },
+    {
+     "id": "chair",
+     "title": "Office chair",
+     "kind": "Product 3D scan (Artec)",
+     "src": "~/Downloads/california-office-chair_ply/California office chair.ply",
+     "faces": 15000
+    }
+   ]
+  },
+  {
+   "id": "xr",
+   "models": [
+    {
+     "id": "sofa",
+     "title": "Leather sofa",
+     "kind": "Furniture for AR shopping, 1.5M triangles",
+     "src": "~/Downloads/3781df305f7cf712837fd3e33e97172e.glb",
+     "faces": 5000
+    },
+    {
+     "id": "crown",
+     "title": "Royal crown",
+     "kind": "Jewellery for AR try-on, AI-generated (TRELLIS)",
+     "src": "inbox/trellis_20261114-010300_7b9664/trellis_20261114-010300_7b9664.glb",
+     "faces": 15000,
+     "args": [
+      "--prefer-flow"
+     ]
+    },
+    {
+     "id": "palm",
+     "title": "Stylized palm",
+     "kind": "Foliage prop",
+     "src": "Tree Sty.fbx",
+     "faces": 6000,
+     "args": [
+      "--prefer-flow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vfx",
+   "models": [
+    {
+     "id": "armour",
+     "title": "Dragon armour",
+     "kind": "Costume asset, AI-generated",
+     "src": "~/Downloads/sample_2026-02-11T111709.255.glb",
+     "faces": 15000,
+     "args": [
+      "--prefer-flow"
+     ]
+    },
+    {
+     "id": "ruin",
+     "title": "Overgrown ruin",
+     "kind": "Set dressing, AI-generated (TRELLIS)",
+     "src": "inbox/trellis_20261114-011027_06c704/trellis_20261114-011027_06c704.glb",
+     "faces": 12000
+    },
+    {
+     "id": "island",
+     "title": "Mountain island",
+     "kind": "Environment, 2.9M triangles",
+     "src": "Mountain.fbx",
+     "faces": 12000
+    }
+   ]
+  },
+  {
+   "id": "render",
+   "models": [
+    {
+     "id": "city",
+     "title": "Old-town block",
+     "kind": "Architecture, AI-generated",
+     "src": "~/Downloads/sample_2026-05-25T025959.769.glb",
+     "faces": 20000
+    },
+    {
+     "id": "windmill",
+     "title": "Windmill",
+     "kind": "Architecture, AI-generated (TRELLIS)",
+     "src": "inbox/trellis_20261114-201300_d42ad0/trellis_20261114-201300_d42ad0.glb",
+     "faces": 20000,
+     "args": [
+      "--prefer-flow"
+     ]
+    },
+    {
+     "id": "house",
+     "title": "Fairy-tale house",
+     "kind": "Stylized scene, AI-generated (Pixal3D)",
+     "src": "inbox/pixal3d_20261114-233850_149663/pixal3d_20261114-233850_149663.glb",
+     "faces": 15000
+    }
+   ]
+  }
+ ]
+}

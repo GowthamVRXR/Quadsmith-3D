@@ -1,0 +1,35 @@
+{
+  "_comment": "Every value in [square brackets] or containing REPLACE is a placeholder: fill it in, then run  python build_site.py",
+
+  "product": "Quadsmith 3D",
+  "version": "1.0.0",
+  "release_date": "2026-11-27",
+  "site_url": "https://gowthamvrxr.github.io/Quadsmith-3D",
+  "repo_url": "https://github.com/GowthamVRXR/Quadsmith-3D",
+  "download_url": "https://github.com/GowthamVRXR/Quadsmith-3D/releases/latest",
+  "issues_url": "https://github.com/GowthamVRXR/Quadsmith-3D/issues",
+  "store_url": "",
+
+  "seller": "Gowtham Baskaran",
+  "seller_address": "Porur, Chennai, Tamil Nadu, India",
+  "governing_law": "the laws of India",
+  "courts": "the courts of Chennai, Tamil Nadu, India",
+  "support_email": "Gowthambaskaranxr@gmail.com",
+  "founder_role": "Senior 3D Research and Development",
+  "founder_years": "8",
+
+  "currency": "USD",
+  "activations": "2",
+  "trial_days": "7",
+  "refund_days": "14",
+  "offline_grace_days": "3",
+
+  "_plans": "months, price for the whole period, checkout link (one Dodo subscription product per plan, each with a 7-day trial and licence keys on)",
+  "plans": [
+    {"id": "monthly",  "name": "Monthly",  "months": 1,  "price": 19,  "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtELBvGUKBTw1Yz2U17g"},
+    {"id": "3-months", "name": "3 months", "months": 3,  "price": 49,  "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtEoXfuZlSMW857ZpmVM"},
+    {"id": "6-months", "name": "6 months", "months": 6,  "price": 89,  "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtEwUjPwOiITf2rsamZH"},
+    {"id": "1-year",   "name": "1 year",   "months": 12, "price": 159, "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtEsoIyFfGl7YhhcgSr3", "badge": "Best value"},
+    {"id": "2-years",  "name": "2 years",  "months": 24, "price": 279, "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0NtEv6j6ogoNj1CUfMkao"}
+  ]
+}

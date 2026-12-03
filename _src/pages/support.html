@@ -1,0 +1,57 @@
+<!-- title: Support and FAQ | Quadsmith 3D | description: Get help with Quadsmith 3D: system requirements, licence questions, troubleshooting and how to contact us. | nav: support -->
+<div class="doc-hero">
+  <div class="wrap">
+    <h1>Support</h1>
+    <p>Most answers are below or in the <a href="guide.html">user guide</a>. If you are stuck, contact us. We usually reply within 2 business days.</p>
+  </div>
+</div>
+<div class="wrap doc">
+  <aside class="toc">
+    <h4>On this page</h4>
+    <a href="#contact">Contact</a>
+    <a href="#requirements">System requirements</a>
+    <a href="#licence">Licence and purchase</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#results">Results and quality</a>
+  </aside>
+  <article class="prose">
+    <h2 id="contact">Contact</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Email</h3><p>For purchases, licence keys, refunds and anything private:<br><b>{{support_email}}</b></p></div>
+      <div class="card"><h3>GitHub issues</h3><p>For bugs and feature requests, in public: <a href="{{issues_url}}">open an issue</a>. Please attach the log (<kbd>Ctrl</kbd>+<kbd>L</kbd>, then copy it) and never post your licence key.</p></div>
+    </div>
+
+    <h2 id="requirements">System requirements</h2>
+    <table>
+      <tr><th></th><th>Minimum</th><th>Recommended</th></tr>
+      <tr><td>Operating system</td><td>Windows 10 64-bit (version 1809 or later)</td><td>Windows 11 64-bit</td></tr>
+      <tr><td>Processor</td><td>64-bit, 4 cores</td><td>8 cores or more</td></tr>
+      <tr><td>Memory</td><td>8 GB</td><td>16 GB or more for models over 1 million triangles, 4K and 8K textures</td></tr>
+      <tr><td>Graphics</td><td colspan="2">Any graphics with OpenGL 3.2 for the viewport. Processing runs on the CPU, so no special graphics card is needed.</td></tr>
+      <tr><td>Disk space</td><td colspan="2">About 1 GB for the app, plus space for your models and results</td></tr>
+      <tr><td>Internet</td><td colspan="2">Only to activate the licence and for the daily check. The app works offline for {{offline_grace_days}} days between checks.</td></tr>
+    </table>
+    <p>The plugins need Blender 4.2 or later, Maya 2022 or later, Unity 2021.3 or later, or Unreal Engine 5 (with the Python Editor Script Plugin).</p>
+
+    <h2 id="licence">Licence and purchase</h2>
+    <details><summary>How do I cancel or change my subscription?</summary><div>Use the "manage subscription" link in your receipt email from Dodo Payments, or email us. Cancelling stops future renewals, and the app keeps working until the end of the period you paid for. To change plan, cancel and start the new plan, or ask us to switch it for you.</div></details>
+    <details><summary>I started a trial or subscription but did not get the key.</summary><div>The key is emailed by Dodo Payments as soon as your trial or subscription starts. Check your spam or junk folder, and search for "Dodo Payments". If it is not there after an hour, email us with your order number.</div></details>
+    <details><summary>How do I move my licence to a new computer?</summary><div>On the old computer, open the licence dialog (the badge in the top-right corner) and choose <b>Deactivate on this computer</b>. Then activate the key on the new one. If the old computer is lost or broken, email us and we will release it.</div></details>
+    <details><summary>"That licence key is already in use on the maximum number of computers."</summary><div>Your key is active on {{activations}} computers already. Deactivate it on one of them, or contact us if you can no longer reach it.</div></details>
+    <details><summary>Does it work offline?</summary><div>Yes. After activation the app keeps working without internet for {{offline_grace_days}} days after the last successful check. Connect once in a while to renew it.</div></details>
+    <details><summary>Can I get an invoice or a receipt with my company details?</summary><div>Dodo Payments, our merchant of record, sends the receipt. You can add company and tax details during checkout. If you need a changed invoice, reply to your receipt email.</div></details>
+    <details><summary>How do refunds work?</summary><div>Cancel during the {{trial_days}}-day trial and you pay nothing. Your first payment has a {{refund_days}}-day money-back guarantee. See the <a href="refund.html">refund policy</a>.</div></details>
+
+    <h2 id="trouble">Troubleshooting</h2>
+    <details><summary>Windows says "Windows protected your PC" when I run the installer.</summary><div>This SmartScreen message appears for new apps. Choose <b>More info</b>, then <b>Run anyway</b>. Only download the installer from this website or the Microsoft Store.</div></details>
+    <details><summary>The viewport is black or white.</summary><div>Update your graphics driver from Intel, AMD or NVIDIA. On remote desktop sessions and some virtual machines, OpenGL may not be available. Processing and exports still work in that case.</div></details>
+    <details><summary>A run fails or takes very long.</summary><div>Open the log (<kbd>Ctrl</kbd>+<kbd>L</kbd>) to see the step it stopped at. Large models (several million triangles) need more memory. Try a lower texture size, or close other heavy programs. If it still fails, send us the log and, if you can, the model.</div></details>
+    <details><summary>A plugin cannot find Quadsmith 3D.</summary><div>Start the app once after installing, so the plugins can find it. For the Background API, switch it on in the app. Each plugin's install guide is in the <code>integrations</code> folder of the installation.</div></details>
+    <details><summary>The textures look wrong in my engine.</summary><div>Use the Save / Export panel and pick your engine, so the maps are packed the way it expects (for example, DirectX normal maps for Unreal). Each export folder has an <code>IMPORT.txt</code> with the steps. In Unity, set Tangents to Import for an exact normal-map match.</div></details>
+
+    <h2 id="results">Results and quality</h2>
+    <details><summary>Thin parts disappeared or the result is triangles, not quads.</summary><div>At very low face counts, thin parts such as leaves or straps cannot be kept as even quads. Quadsmith 3D then keeps the shape and tells you in the log. Raise the face count, or use <b>Paint density</b> on those areas.</div></details>
+    <details><summary>The edge loops are not right for animation.</summary><div>Edge flow follows the shape of the model. For characters that bend at the joints or face, expect to adjust some loops by hand. Symmetry and paint density help a lot.</div></details>
+    <details><summary>The texture has dark patches or baked-in shadows.</summary><div>Raise <b>Remove baked lighting</b> in Settings. Check <code>_removed_lighting.png</code> to see what was taken out.</div></details>
+  </article>
+</div>
