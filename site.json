@@ -10,6 +10,10 @@
   "issues_url": "https://github.com/GowthamVRXR/Quadsmith-3D/issues",
   "store_url": "",
 
+  "_studio": "The umbrella site that lists every app (Cloudflare Pages). Change studio_url here when a custom domain is added.",
+  "studio_name": "XR Toolsmith",
+  "studio_url": "https://xrtoolsmith.pages.dev",
+
   "seller": "Gowtham Baskaran",
   "seller_address": "Porur, Chennai, Tamil Nadu, India",
   "governing_law": "the laws of India",
