@@ -3,8 +3,9 @@
     python website/brand/run_showcase.py [work_dir] [--only id,id]
 
 For each model in showcase_jobs.json: runs Quadsmith 3D (meshopt) at the given face count with
-1024 textures, then writes website/assets/3d/showcase/<id>_before.glb (the source, reduced, with
-its colours per vertex) and <id>_after.glb (the result: textured surface + quad edges), and
+1024 textures, then writes website/assets/3d/showcase/<id>_before.glb (AI models, "before":
+"textured": the generator's own mesh and texture, slimmed for the web; scans: the source reduced,
+with its colours per vertex) and <id>_after.glb (the result: textured surface + quad edges), and
 collects the stats into website/assets/3d/showcase/showcase.json.
 """
 import json
@@ -50,7 +51,10 @@ def main(argv):
             if r.returncode != 0:
                 continue
             try:
-                before = web.scan_glb(src, os.path.join(OUT, f"{m['id']}_before.glb"), target=70_000)
+                if m.get("before") == "textured":     # AI models: their own mesh and texture
+                    before = web.textured_glb(src, os.path.join(OUT, f"{m['id']}_before.glb"))
+                else:                                  # scans: reduced, colours per vertex
+                    before = web.scan_glb(src, os.path.join(OUT, f"{m['id']}_before.glb"), target=70_000)
                 after = web.result_glb(rdir, os.path.join(OUT, f"{m['id']}_after.glb"))
             except Exception as e:  # noqa: BLE001
                 print("   export failed:", e, flush=True)

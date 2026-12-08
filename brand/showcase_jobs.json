@@ -1,5 +1,5 @@
 {
- "_comment": "Showcase models per industry. Source paths are on the author's PC; run brand/run_showcase.py to optimize them and export web 3D.",
+ "_comment": "Showcase models per industry. Source paths are on the author's PC; run brand/run_showcase.py to optimize them and export web 3D. The AI models were generated with TRELLIS.2 by build/trellis2_showcase/gen.py (inputs in build/trellis2_showcase/inputs).",
  "categories": [
   {
    "id": "games",
@@ -7,26 +7,29 @@
     {
      "id": "viking",
      "title": "Viking warrior",
-     "kind": "Character, AI-generated (TRELLIS)",
-     "src": "inbox/trellis_20261124-150545_97a1a7/trellis_20261124-150545_97a1a7.glb",
-     "faces": 15000
+     "kind": "Character, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/viking.glb",
+     "faces": 15000,
+     "before": "textured"
     },
     {
      "id": "mech",
      "title": "Battle mech",
-     "kind": "Hard-surface robot, AI-generated (TRELLIS)",
-     "src": "inbox/trellis_20261114-181410_2c937a/trellis_20261114-181410_2c937a.glb",
+     "kind": "Hard-surface robot, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/mech.glb",
      "faces": 20000,
      "args": [
       "--prefer-flow"
-     ]
+     ],
+     "before": "textured"
     },
     {
      "id": "tank",
      "title": "Twin-cannon tank",
-     "kind": "Vehicle, AI-generated",
-     "src": "~/Downloads/sample_2026-02-11T014853.853.glb",
-     "faces": 15000
+     "kind": "Vehicle, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/tank.glb",
+     "faces": 25000,
+     "before": "textured"
     }
    ]
   },
@@ -46,9 +49,10 @@
     {
      "id": "warehouse",
      "title": "Warehouse",
-     "kind": "Building, AI-generated",
-     "src": "~/Downloads/sample_2026-11-24T100324.364.glb",
-     "faces": 8000
+     "kind": "Building, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/warehouse.glb",
+     "faces": 8000,
+     "before": "textured"
     },
     {
      "id": "chair",
@@ -72,12 +76,13 @@
     {
      "id": "crown",
      "title": "Royal crown",
-     "kind": "Jewellery for AR try-on, AI-generated (TRELLIS)",
-     "src": "inbox/trellis_20261114-010300_7b9664/trellis_20261114-010300_7b9664.glb",
+     "kind": "Jewellery for AR try-on, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/crown.glb",
      "faces": 15000,
      "args": [
       "--prefer-flow"
-     ]
+     ],
+     "before": "textured"
     },
     {
      "id": "palm",
@@ -97,19 +102,21 @@
     {
      "id": "armour",
      "title": "Dragon armour",
-     "kind": "Costume asset, AI-generated",
-     "src": "~/Downloads/sample_2026-02-11T111709.255.glb",
+     "kind": "Costume asset, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/armour.glb",
      "faces": 15000,
      "args": [
       "--prefer-flow"
-     ]
+     ],
+     "before": "textured"
     },
     {
      "id": "ruin",
      "title": "Overgrown ruin",
-     "kind": "Set dressing, AI-generated (TRELLIS)",
-     "src": "inbox/trellis_20261114-011027_06c704/trellis_20261114-011027_06c704.glb",
-     "faces": 12000
+     "kind": "Set dressing, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/ruin.glb",
+     "faces": 12000,
+     "before": "textured"
     },
     {
      "id": "island",
@@ -126,26 +133,29 @@
     {
      "id": "city",
      "title": "Old-town block",
-     "kind": "Architecture, AI-generated",
-     "src": "~/Downloads/sample_2026-05-25T025959.769.glb",
-     "faces": 20000
+     "kind": "Architecture, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/city.glb",
+     "faces": 20000,
+     "before": "textured"
     },
     {
      "id": "windmill",
      "title": "Windmill",
-     "kind": "Architecture, AI-generated (TRELLIS)",
-     "src": "inbox/trellis_20261114-201300_d42ad0/trellis_20261114-201300_d42ad0.glb",
+     "kind": "Architecture, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/windmill.glb",
      "faces": 20000,
      "args": [
       "--prefer-flow"
-     ]
+     ],
+     "before": "textured"
     },
     {
      "id": "house",
      "title": "Fairy-tale house",
-     "kind": "Stylized scene, AI-generated (Pixal3D)",
-     "src": "inbox/pixal3d_20261114-233850_149663/pixal3d_20261114-233850_149663.glb",
-     "faces": 15000
+     "kind": "Stylized scene, AI-generated (TRELLIS.2)",
+     "src": "build/trellis2_showcase/out/house.glb",
+     "faces": 15000,
+     "before": "textured"
     }
    ]
   }

@@ -92,7 +92,10 @@ def quad_edges(faces):
 
 
 def result_glb(result_dir, path, tex_size=1024):
-    stem = next(f[:-len("_geometry.npz")] for f in os.listdir(result_dir) if f.endswith("_geometry.npz"))
+    # the newest result: a work folder can still hold earlier runs on other sources
+    found = [f for f in os.listdir(result_dir) if f.endswith("_geometry.npz")]
+    newest = max(found, key=lambda f: os.path.getmtime(os.path.join(result_dir, f)))
+    stem = newest[:-len("_geometry.npz")]
     base = os.path.join(result_dir, stem)
     g = np.load(base + "_geometry.npz")
     glb = GLB()
@@ -183,6 +186,63 @@ def scan_glb(src_path, path, target=110_000):
     glb.j["asset"]["extras"] = {"triangles_source": int(len(f)), "triangles_shown": int(len(rf))}
     glb.save(path)
     return {"triangles": int(len(f))}
+
+
+def textured_glb(src_path, path, target=120_000, tex_size=1024):
+    """The original AI model as it came out of the generator, for the "before" side: its own mesh
+    and its own texture, slimmed only enough for the web. meshoptimizer's simplifier keeps the UV
+    seams, so the texture still fits; the texture is scaled to tex_size and saved as JPEG."""
+    import meshoptimizer
+    import trimesh
+
+    m = trimesh.load(src_path, force="mesh", process=False)
+    v = np.asarray(m.vertices, dtype=np.float32)
+    f = np.asarray(m.faces, dtype=np.uint32)
+    uv = np.asarray(m.visual.uv, dtype=np.float32)
+    mat = m.visual.material
+    base = getattr(mat, "baseColorTexture", None) or getattr(mat, "image", None)
+    mr = getattr(mat, "metallicRoughnessTexture", None)
+    source_tris = len(f)
+    if len(f) > target:
+        idx = f.reshape(-1)
+        out = np.zeros_like(idx)
+        n = meshoptimizer.simplify(out, idx, v, target_index_count=target * 3, target_error=0.02)
+        used = out[:n]
+        keep, remap = np.unique(used, return_inverse=True)
+        v, uv, f = v[keep], uv[keep], remap.reshape(-1, 3).astype(np.uint32)
+    glb = GLB()
+
+    def tex(im, size, q):
+        im = im.convert("RGB")
+        if im.width > size:
+            im = im.resize((size, size), Image.LANCZOS)
+        return glb.image(im, q)
+
+    pbr = {"baseColorTexture": {"index": tex(base, tex_size, 86)}}
+    if mr is not None:
+        pbr["metallicRoughnessTexture"] = {"index": tex(mr, tex_size // 2, 88)}
+    else:
+        pbr.update(metallicFactor=0.0, roughnessFactor=0.8)
+    glb.j["materials"] = [{"name": "generated", "pbrMetallicRoughness": pbr}]
+    # smaller file (KHR_mesh_quantization): positions and UVs as 16-bit, no normals (the page
+    # computes them). Positions are 0..1 in the model's box; the node's scale and translation undo that.
+    glb.j["extensionsUsed"] = glb.j["extensionsRequired"] = ["KHR_mesh_quantization"]
+    lo = v.min(0)
+    span = np.maximum(v.max(0) - lo, 1e-9)
+    q = np.zeros((len(v), 4), np.uint16)                       # padded to 8 bytes: strides must be 4-aligned
+    q[:, :3] = np.round((v - lo) / span * 65535)
+    bv = glb._view(q.tobytes(), 34962)
+    glb.j["bufferViews"][bv]["byteStride"] = 8
+    glb.j["accessors"].append({"bufferView": bv, "componentType": UINT16, "normalized": True, "count": len(v),
+                               "type": "VEC3", "min": q[:, :3].min(0).tolist(), "max": q[:, :3].max(0).tolist()})
+    pos = len(glb.j["accessors"]) - 1
+    st = np.clip(np.stack([uv[:, 0], 1.0 - uv[:, 1]], 1), 0, 1)
+    tc = glb.accessor(np.round(st * 65535).astype(np.uint16), "VEC2", normalized=True)
+    glb.mesh("surface", [{"attributes": {"POSITION": pos, "TEXCOORD_0": tc}, "indices": glb.indices(f), "material": 0}])
+    glb.j["nodes"][-1].update(translation=lo.tolist(), scale=span.tolist())
+    glb.j["asset"]["extras"] = {"triangles_source": int(source_tris), "triangles_shown": int(len(f)), "textured": True}
+    glb.save(path)
+    return {"triangles": int(source_tris)}
 
 
 def main(argv):
