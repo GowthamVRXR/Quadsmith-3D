@@ -18,23 +18,16 @@
 
 <section id="models" style="padding-top:20px">
   <div class="wrap">
-    <div class="sc" data-showcase="engine,warehouse,chair">
+    <div class="sc" data-showcase-img="drill">
       <div class="sc-tabs" role="group" aria-label="Models"></div>
       <div class="sc-main">
-        <div class="stage is-split">
-          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
-          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
-          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
-          <div class="loading" aria-hidden="true"><span></span></div>
-        </div>
-        <div class="sc-bar">
-          <div class="sc-modes" role="group" aria-label="View">
-            <button data-v="split" aria-pressed="true">Compare</button>
-            <button data-v="before" aria-pressed="false">Original</button>
-            <button data-v="final" aria-pressed="false">Result</button>
-            <button data-v="clay" aria-pressed="false">Topology</button>
-          </div>
-          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
+        <div class="compare sc-compare" aria-label="Before and after comparison">
+          <img src="assets/img/show/drill-original.webp" alt="The original model" width="1400" height="1100">
+          <img class="after" src="assets/img/show/drill-result.webp" alt="The model rebuilt by Quadsmith 3D" width="1400" height="1100">
+          <div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and the result">
+          <span class="tag l">Original</span>
+          <span class="tag r">Quadsmith 3D</span>
         </div>
         <dl class="sc-stats">
           <div><dt>Original</dt><dd class="st-src">-</dd></div>
@@ -43,7 +36,7 @@
           <div><dt>Avg. deviation</dt><dd class="st-dev">-</dd></div>
           <div><dt>Time</dt><dd class="st-time">-</dd></div>
         </dl>
-        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced to 1024 pixels for this page. The original is shown reduced for the web, with its colours. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
+        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown. Both pictures are rendered from the same camera: on the left the generator's own model and texture, on the right the result with its baked texture and quad edges. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
       </div>
     </div>
   </div>
@@ -70,4 +63,4 @@
     <div class="btns"><a class="btn" href="index.html#pricing">See plans</a><a class="btn ghost" href="showcase.html">All industries</a></div>
   </div>
 </section>
-<script type="module" src="assets/showcase3d.js"></script>
+<script type="module" src="assets/showcase-img.js"></script>

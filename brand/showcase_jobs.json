@@ -30,6 +30,15 @@
      "src": "build/trellis2_showcase/out/tank.glb",
      "faces": 25000,
      "before": "textured"
+    },
+    {
+     "id": "tank2",
+     "title": "Twin-cannon tank",
+     "kind": "Vehicle, AI-generated (TRELLIS.2)",
+     "src": "build/showcase_src/tank2/mesh.obj",
+     "faces": 25000,
+     "images": true,
+     "_comment": "Shown as pictures (brand/make_compare_images.py), not in the 3D viewer. Source: the TRELLIS.2 UI OBJ export."
     }
    ]
   },

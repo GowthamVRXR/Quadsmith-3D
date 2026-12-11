@@ -65,6 +65,29 @@ class GLB:
         self.j.setdefault("textures", []).append({"source": len(self.j["images"]) - 1, "sampler": 0})
         return len(self.j["textures"]) - 1
 
+    def packed(self, arr, count, stride, mode, target, accessor):
+        """A bufferView compressed with EXT_meshopt_compression, and its accessor."""
+        import meshoptimizer
+        raw = np.ascontiguousarray(arr)
+        if mode == "TRIANGLES":
+            data = meshoptimizer.encode_index_buffer(raw.reshape(-1).astype(np.uint32), index_count=count)
+        else:
+            data = meshoptimizer.encode_vertex_buffer(raw, vertex_count=count, vertex_size=stride)
+        while len(self.bin) % 4:
+            self.bin += b"\0"
+        off = len(self.bin)
+        self.bin += data
+        self.fallback = getattr(self, "fallback", 0)
+        v = {"buffer": 1, "byteOffset": self.fallback, "byteLength": count * stride, "target": target,
+             "extensions": {"EXT_meshopt_compression": {"buffer": 0, "byteOffset": off, "byteLength": len(data),
+                                                        "byteStride": stride, "count": count, "mode": mode}}}
+        if mode == "ATTRIBUTES":
+            v["byteStride"] = stride
+        self.fallback += count * stride
+        self.j["bufferViews"].append(v)
+        self.j["accessors"].append({"bufferView": len(self.j["bufferViews"]) - 1, "count": count, **accessor})
+        return len(self.j["accessors"]) - 1
+
     def mesh(self, name, prims):
         self.j["meshes"].append({"name": name, "primitives": prims})
         self.j["nodes"].append({"name": name, "mesh": len(self.j["meshes"]) - 1})
@@ -74,6 +97,9 @@ class GLB:
         while len(self.bin) % 4:
             self.bin += b"\0"
         self.j["buffers"] = [{"byteLength": len(self.bin)}]
+        if getattr(self, "fallback", 0):        # decoded size of the meshopt views; holds no data
+            self.j["buffers"].append({"byteLength": self.fallback,
+                                      "extensions": {"EXT_meshopt_compression": {"fallback": True}}})
         js = json.dumps(self.j, separators=(",", ":")).encode()
         js += b" " * (-len(js) % 4)
         with open(path, "wb") as fh:
@@ -188,28 +214,47 @@ def scan_glb(src_path, path, target=110_000):
     return {"triangles": int(len(f))}
 
 
-def textured_glb(src_path, path, target=120_000, tex_size=1024):
-    """The original AI model as it came out of the generator, for the "before" side: its own mesh
-    and its own texture, slimmed only enough for the web. meshoptimizer's simplifier keeps the UV
-    seams, so the texture still fits; the texture is scaled to tex_size and saved as JPEG."""
+def smooth_normals(v, f):
+    """Per-vertex normals that ignore UV seams: generators split almost every vertex along texture
+    seams, and normals computed on the split mesh look faceted. Weld by position, sum the
+    area-weighted face normals, give each split copy the welded result."""
+    key = np.round((v - v.min(0)) / (np.ptp(v, 0).max() * 1e-6)).astype(np.int64)
+    _, weld = np.unique(key, axis=0, return_inverse=True)
+    weld = weld.reshape(-1)
+    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]).astype(np.float64)
+    acc = np.zeros((weld.max() + 1, 3))
+    for k in range(3):
+        np.add.at(acc, weld[f[:, k]], fn)
+    n = acc[weld]
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+
+
+def textured_glb(src_path, path, tex_size=1024):
+    """The original AI model exactly as it came out of the generator, for the "before" side: every
+    triangle, its own UVs and texture. Simplifying it is not an option: the generator splits the mesh
+    along many small texture charts, and any simplifier tears those into shards. Instead the file is
+    made small with 16-bit positions and UVs, 8-bit normals (KHR_mesh_quantization) and meshopt
+    compression (EXT_meshopt_compression, decoded in the browser)."""
     import meshoptimizer
     import trimesh
 
     m = trimesh.load(src_path, force="mesh", process=False)
     v = np.asarray(m.vertices, dtype=np.float32)
-    f = np.asarray(m.faces, dtype=np.uint32)
+    f = np.ascontiguousarray(m.faces, dtype=np.uint32)
     uv = np.asarray(m.visual.uv, dtype=np.float32)
     mat = m.visual.material
     base = getattr(mat, "baseColorTexture", None) or getattr(mat, "image", None)
     mr = getattr(mat, "metallicRoughnessTexture", None)
-    source_tris = len(f)
-    if len(f) > target:
-        idx = f.reshape(-1)
-        out = np.zeros_like(idx)
-        n = meshoptimizer.simplify(out, idx, v, target_index_count=target * 3, target_error=0.02)
-        used = out[:n]
-        keep, remap = np.unique(used, return_inverse=True)
-        v, uv, f = v[keep], uv[keep], remap.reshape(-1, 3).astype(np.uint32)
+    nrm = smooth_normals(v, f)
+    # order triangles for the vertex cache, then vertices by first use: both compress far better
+    idx = np.zeros(f.size, np.uint32)
+    meshoptimizer.optimize_vertex_cache(idx, f.reshape(-1), index_count=f.size, vertex_count=len(v))
+    order = np.unique(idx, return_index=True)[1]
+    first = idx[np.sort(order)]                                  # vertices in order of first use
+    remap = np.empty(len(v), np.uint32)
+    remap[first] = np.arange(len(first), dtype=np.uint32)
+    v, uv, nrm, idx = v[first], uv[first], nrm[first], remap[idx]
+
     glb = GLB()
 
     def tex(im, size, q):
@@ -224,25 +269,28 @@ def textured_glb(src_path, path, target=120_000, tex_size=1024):
     else:
         pbr.update(metallicFactor=0.0, roughnessFactor=0.8)
     glb.j["materials"] = [{"name": "generated", "pbrMetallicRoughness": pbr}]
-    # smaller file (KHR_mesh_quantization): positions and UVs as 16-bit, no normals (the page
-    # computes them). Positions are 0..1 in the model's box; the node's scale and translation undo that.
-    glb.j["extensionsUsed"] = glb.j["extensionsRequired"] = ["KHR_mesh_quantization"]
+    ext = ["KHR_mesh_quantization", "EXT_meshopt_compression"]
+    glb.j["extensionsUsed"] = glb.j["extensionsRequired"] = ext
+    # positions 0..1 in the model's box (the node's scale and translation undo that)
     lo = v.min(0)
     span = np.maximum(v.max(0) - lo, 1e-9)
-    q = np.zeros((len(v), 4), np.uint16)                       # padded to 8 bytes: strides must be 4-aligned
+    q = np.zeros((len(v), 4), np.uint16)                         # padded: strides must be 4-aligned
     q[:, :3] = np.round((v - lo) / span * 65535)
-    bv = glb._view(q.tobytes(), 34962)
-    glb.j["bufferViews"][bv]["byteStride"] = 8
-    glb.j["accessors"].append({"bufferView": bv, "componentType": UINT16, "normalized": True, "count": len(v),
-                               "type": "VEC3", "min": q[:, :3].min(0).tolist(), "max": q[:, :3].max(0).tolist()})
-    pos = len(glb.j["accessors"]) - 1
-    st = np.clip(np.stack([uv[:, 0], 1.0 - uv[:, 1]], 1), 0, 1)
-    tc = glb.accessor(np.round(st * 65535).astype(np.uint16), "VEC2", normalized=True)
-    glb.mesh("surface", [{"attributes": {"POSITION": pos, "TEXCOORD_0": tc}, "indices": glb.indices(f), "material": 0}])
+    nq = np.zeros((len(v), 4), np.int8)
+    nq[:, :3] = np.round(nrm * 127)
+    st = np.round(np.clip(np.stack([uv[:, 0], 1.0 - uv[:, 1]], 1), 0, 1) * 65535).astype(np.uint16)
+    n = len(v)
+    pos = glb.packed(q, n, 8, "ATTRIBUTES", 34962, {"componentType": UINT16, "normalized": True, "type": "VEC3",
+                     "min": q[:, :3].min(0).tolist(), "max": q[:, :3].max(0).tolist()})
+    nor = glb.packed(nq, n, 4, "ATTRIBUTES", 34962, {"componentType": 5120, "normalized": True, "type": "VEC3"})
+    tc = glb.packed(st, n, 4, "ATTRIBUTES", 34962, {"componentType": UINT16, "normalized": True, "type": "VEC2"})
+    ind = glb.packed(idx, idx.size, 4, "TRIANGLES", 34963, {"componentType": UINT32, "type": "SCALAR"})
+    glb.mesh("surface", [{"attributes": {"POSITION": pos, "NORMAL": nor, "TEXCOORD_0": tc}, "indices": ind,
+                          "material": 0}])
     glb.j["nodes"][-1].update(translation=lo.tolist(), scale=span.tolist())
-    glb.j["asset"]["extras"] = {"triangles_source": int(source_tris), "triangles_shown": int(len(f)), "textured": True}
+    glb.j["asset"]["extras"] = {"triangles_source": int(len(f)), "triangles_shown": int(len(f)), "textured": True}
     glb.save(path)
-    return {"triangles": int(source_tris)}
+    return {"triangles": int(len(f))}
 
 
 def main(argv):

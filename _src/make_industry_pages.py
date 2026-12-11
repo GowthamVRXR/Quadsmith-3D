@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 INDUSTRIES = [
     {
-        "id": "games", "name": "Games", "models": "viking,mech,tank",
+        "id": "games", "name": "Games", "models": "tank2", "images": True,
         "title": "Quadsmith 3D for game developers",
         "desc": "Turn AI-generated characters, vehicles and props into game-ready quad meshes with PBR textures, LODs and collision for Unity, Unreal and Godot.",
         "tag": "Game development",
@@ -25,7 +25,7 @@ INDUSTRIES = [
         ],
     },
     {
-        "id": "industry", "name": "Industry", "models": "engine,warehouse,chair",
+        "id": "industry", "name": "Industry", "models": "drill", "images": True,
         "title": "Quadsmith 3D for industry, manufacturing and AEC",
         "desc": "Turn industrial 3D scans, CAD exports and building models into light, accurate meshes for digital twins, training, configurators and documentation.",
         "tag": "Industry and engineering",
@@ -45,7 +45,7 @@ INDUSTRIES = [
         ],
     },
     {
-        "id": "xr", "name": "XR & AR", "models": "sofa,chair",
+        "id": "xr", "name": "XR & AR", "models": "sofa2", "images": True,
         "title": "Quadsmith 3D for XR, AR and the web",
         "desc": "Make 3D models light enough for Quest, Vision Pro, phones and web AR: tight polygon budgets, compact textures and clean shading.",
         "tag": "XR, AR and web 3D",
@@ -64,7 +64,7 @@ INDUSTRIES = [
         ],
     },
     {
-        "id": "vfx", "name": "VFX & Film", "models": "island,ruin",
+        "id": "vfx", "name": "VFX & Film", "models": "robot", "images": True,
         "title": "Quadsmith 3D for VFX, film and animation",
         "desc": "Clean quad base meshes from AI concepts and scans for set dressing, previs, crowds and environments, ready for Maya, Houdini and ZBrush.",
         "tag": "VFX, film and animation",
@@ -83,7 +83,7 @@ INDUSTRIES = [
         ],
     },
     {
-        "id": "render", "name": "Render & Archviz", "models": "city,house,sofa",
+        "id": "render", "name": "Render & Archviz", "models": "sculpture", "images": True,
         "title": "Quadsmith 3D for rendering, archviz and product visualization",
         "desc": "Fill scenes with AI-generated and scanned buildings, props and products that render fast and look right, for archviz, product shots and marketing.",
         "tag": "Rendering and archviz",
@@ -123,32 +123,14 @@ PAGE = """<!-- title: {title} | description: {desc} | theme: {id} | nav: showcas
 
 <section id="models" style="padding-top:20px">
   <div class="wrap">
-    <div class="sc" data-showcase="{models}">
-      <div class="sc-tabs" role="group" aria-label="Models"></div>
-      <div class="sc-main">
-        <div class="stage is-split">
-          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
-          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
-          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
-          <div class="loading" aria-hidden="true"><span></span></div>
-        </div>
-        <div class="sc-bar">
-          <div class="sc-modes" role="group" aria-label="View">
-            <button data-v="split" aria-pressed="true">Compare</button>
-            <button data-v="before" aria-pressed="false">Original</button>
-            <button data-v="final" aria-pressed="false">Result</button>
-            <button data-v="clay" aria-pressed="false">Topology</button>
-          </div>
-          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
-        </div>
-        <dl class="sc-stats">
+{viewer}        <dl class="sc-stats">
           <div><dt>Original</dt><dd class="st-src">-</dd></div>
           <div><dt>Result faces</dt><dd class="st-faces accent">-</dd></div>
           <div><dt>Quads</dt><dd class="st-quads">-</dd></div>
           <div><dt>Avg. deviation</dt><dd class="st-dev">-</dd></div>
           <div><dt>Time</dt><dd class="st-time">-</dd></div>
         </dl>
-        <p class="sc-note">Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced to 1024 pixels for this page. The original is shown reduced for the web, with its colours. Deviation is the average distance from the original surface as a percentage of the model's size.</p>
+        <p class="sc-note">{note} Deviation is the average distance from the original surface as a percentage of the model's size.</p>
       </div>
     </div>
   </div>
@@ -175,8 +157,48 @@ PAGE = """<!-- title: {title} | description: {desc} | theme: {id} | nav: showcas
     <div class="btns"><a class="btn" href="index.html#pricing">See plans</a><a class="btn ghost" href="showcase.html">All industries</a></div>
   </div>
 </section>
-<script type="module" src="assets/showcase3d.js"></script>
+<script type="module" src="assets/{script}"></script>
 """
+
+# the interactive 3D compare (three.js) or, for "images": True, rendered pictures with a slider
+# (pictures from brand/make_compare_images.py)
+VIEWER_3D = """    <div class="sc" data-showcase="{models}">
+      <div class="sc-tabs" role="group" aria-label="Models"></div>
+      <div class="sc-main">
+        <div class="stage is-split">
+          <canvas aria-label="Interactive 3D comparison. Drag to rotate, drag the handle to compare."></canvas>
+          <div class="split-labels"><span>Original</span><span>Quadsmith 3D</span></div>
+          <div class="split-handle" tabindex="0" role="slider" aria-label="Compare original and result" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></div>
+          <div class="loading" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="sc-bar">
+          <div class="sc-modes" role="group" aria-label="View">
+            <button data-v="split" aria-pressed="true">Compare</button>
+            <button data-v="before" aria-pressed="false">Original</button>
+            <button data-v="final" aria-pressed="false">Result</button>
+            <button data-v="clay" aria-pressed="false">Topology</button>
+          </div>
+          <label class="sc-edges"><input type="checkbox" checked> Quad edges</label>
+        </div>
+"""
+VIEWER_IMG = """    <div class="sc" data-showcase-img="{models}">
+      <div class="sc-tabs" role="group" aria-label="Models"></div>
+      <div class="sc-main">
+        <div class="compare sc-compare" aria-label="Before and after comparison">
+          <img src="assets/img/show/{first}-original.webp" alt="The original model" width="1400" height="1100">
+          <img class="after" src="assets/img/show/{first}-result.webp" alt="The model rebuilt by Quadsmith 3D" width="1400" height="1100">
+          <div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and the result">
+          <span class="tag l">Original</span>
+          <span class="tag r">Quadsmith 3D</span>
+        </div>
+"""
+NOTE_3D = ("Real results, untouched: each model was optimized once with the face count shown, and its textures were reduced "
+           "to 1024 pixels for this page. AI-generated originals are shown complete: every triangle, with the generator's "
+           "own texture. Scans are shown reduced for the web, with their colours.")
+NOTE_IMG = ("Real results, untouched: each model was optimized once with the face count shown. Both pictures are rendered "
+            "from the same camera: on the left the generator's own model and texture, on the right the result with its "
+            "baked texture and quad edges.")
 
 
 def main():
@@ -185,7 +207,11 @@ def main():
                       for o in INDUSTRIES)
         why = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in ind["why"])
         recipe = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in ind["recipe"])
-        rest = {k: v for k, v in ind.items() if k not in ("why", "recipe")}
+        rest = {k: v for k, v in ind.items() if k not in ("why", "recipe", "images")}
+        img = ind.get("images")
+        rest["viewer"] = (VIEWER_IMG if img else VIEWER_3D).format(models=ind["models"], first=ind["models"].split(",")[0])
+        rest["note"] = NOTE_IMG if img else NOTE_3D
+        rest["script"] = "showcase-img.js" if img else "showcase3d.js"
         page = PAGE.format(nav=nav, why=why, recipe=recipe, name_lower=ind["name"].split(" ")[0].lower()
                            if ind["id"] != "xr" else "XR", **rest)
         with open(os.path.join(HERE, "pages", f"for-{ind['id']}.html"), "w", encoding="utf-8", newline="\n") as fh:
