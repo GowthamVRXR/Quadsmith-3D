@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-dark-bg.png">
-    <img src="brand/wordmark-light-bg.png" alt="Quadsmith 3D" height="80">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/wordmark-dark-bg.png">
+    <img src="assets/img/wordmark-light-bg.png" alt="Quadsmith 3D" height="80">
   </picture>
 </p>
 
@@ -30,18 +30,13 @@ Unlimited optimizations on every subscription plan, with a 7-day free trial.
 
 ## This repository
 
-This repository hosts the Quadsmith 3D website (GitHub Pages), the brand assets and the release downloads. The application source is not published here.
+This repository holds the published Quadsmith 3D website and the release downloads. The application and the website's sources are not published here.
 
 | Path | Contents |
 |---|---|
-| `_src/` | Page sources: `layout.html` and `pages/*.html` |
-| `site.json` | Product details, prices and links used by every page |
-| `build_site.py` | Builds the `.html` pages from `_src/` and `site.json`: `python build_site.py` |
-| `assets/` | Stylesheet, script, images and favicons used by the site |
-| `brand/` | Logo (SVG), app icons (PNG, ICO), wordmarks and `make_brand.py`, which regenerates them |
+| `*.html` | The website pages |
+| `assets/` | Stylesheets, scripts, images, 3D models and favicons used by the site |
 | `third-party-notices.txt` | Licences of the open-source components in the app |
-
-To publish: edit `_src/` or `site.json`, run `python build_site.py`, commit, and push to `main`. GitHub Pages serves the site from the root of `main`.
 
 ## Support
 
