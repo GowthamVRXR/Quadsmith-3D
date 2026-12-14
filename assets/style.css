@@ -259,8 +259,7 @@ details > div { padding: 0 0 18px; color: var(--muted); }
 
 /* ---------------------------------------------------------------------------
    XR Toolsmith studio look (Dec 2026). Same navy base, square corners and
-   type as xrtoolsmith.pages.dev; Quadsmith keeps its ember accent. The themed
-   showcase pages (body.theme-*) set their own colours and are not affected.
+   type as xrtoolsmith.pages.dev; Quadsmith keeps its ember accent.
    --------------------------------------------------------------------------- */
 :root {
   --bg: #080b1d; --bg-2: #0c0f26; --panel: #10142e; --panel-2: #161a3a;
@@ -289,7 +288,7 @@ body:not([class*="theme-"]) .x-hero h1 em, body:not([class*="theme-"]) .hero h1 
 details, .callout, code, kbd { border-radius: 4px; }
 
 /* Videos: the trailer and the feature teasers (home page) */
-.trailer { max-width: 980px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.trailer { max-width: 1200px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
 .trailer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .teasers-head { text-align: center; margin: 56px 0 22px; }
 .teasers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -313,3 +312,14 @@ details, .callout, code, kbd { border-radius: 4px; }
 .player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 @media (max-width: 900px) { .teasers { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .teasers { grid-template-columns: 1fr; } }
+
+/* Videos page */
+.vid-hero { padding: 64px 0 40px; text-align: center; }
+.vid-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.05; margin: 8px 0 14px; }
+.vid-hero .lead { margin: 0 auto 36px; }
+.vid-hero .trailer { max-width: 1200px; }
+.vid-list { padding-top: 24px; }
+.vid-group { margin: 48px 0 18px; }
+.vid-group:first-child { margin-top: 0; }
+.vid-group h2 { font-size: 1.6rem; margin: 0 0 4px; }
+.vid-group p { margin: 0; color: var(--muted); }
